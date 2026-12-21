@@ -1,0 +1,4 @@
+**/*.sc.lck
+**/*.sc.lock
+**/*.sc.back
+**/*.sc.bak
