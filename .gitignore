@@ -2,3 +2,5 @@
 **/*.sc.lock
 **/*.sc.back
 **/*.sc.bak
+**/*.scprt.bak
+**/*.scprt.lock
