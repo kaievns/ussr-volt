@@ -1,0 +1,195 @@
+/* Okibi v1.8 */
+:root {
+  color-scheme: dark;
+  --n0: #0f1113;
+  --n1: #15171a;
+  --n2: #1b1e20;
+  --n5: #383b3e;
+  --n6: #474b4f;
+  --n9: #8f9296;
+  --n10: #bbbec1;
+  --n11: #e1e3e5;
+  --line: #2f3235;
+  --ember: #ff7c50;
+  --ember-fg: #231103;
+  --ember-soft: #3f2d28;
+  --link: #6daff7;
+  --syn-member: #a2bedb;
+  --mincho: 'Shippori Mincho B1', serif;
+  --mono: 'JetBrains Mono', monospace;
+  --page-max: 960px;
+  --measure: 42rem;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --n0: #e1ddd8;
+  --n1: #efece8;
+  --n2: #f9f6f2;
+  --n5: #e1ddd7;
+  --n6: #d4d0ca;
+  --n9: #6c6863;
+  --n10: #403d38;
+  --n11: #13110e;
+  --line: #d9d5d0;
+  --ember: #c63a00;
+  --ember-fg: #fffbed;
+  --ember-soft: #f2dcd0;
+  --link: #005eac;
+  --syn-member: #516f8e;
+}
+* { box-sizing: border-box }
+html { scrollbar-gutter: stable }
+::selection { color: var(--n11); background: var(--ember-soft) }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px }
+.okibi-ground {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--ember) 6%, transparent), transparent 52%) var(--n0);
+  color: var(--n10);
+  font: 400 15.5px/1.64 'Zen Kaku Gothic New', sans-serif;
+}
+nav, main { width: min(90%, var(--page-max)); margin: auto }
+header { background: var(--n1) }
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  box-shadow: inset 0 -1px var(--line);
+}
+nav a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 68px;
+  line-height: 1;
+  white-space: nowrap;
+}
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--ember);
+}
+nav a[aria-current]:hover { text-decoration: none }
+a { color: var(--link); text-underline-offset: 4px }
+nav a, .entries a { text-decoration: none; font-weight: 500 }
+a:hover { text-decoration: underline }
+.brand { margin-right: auto; font: 700 20px/1 var(--mincho) }
+nav a, nav button { color: #fff }
+[data-theme=light] nav a, [data-theme=light] nav button { color: var(--n11) }
+button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  margin-inline: -12px -10px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font: 24px/1 "Apple Symbols", "Segoe UI Symbol", sans-serif;
+  cursor: pointer;
+}
+/* Apple Symbols draws both glyphs above the center of the line box. */
+button span { position: relative; top: 2px }
+button:hover { background: var(--n5) }
+button span + span, [data-theme=light] button span:first-child { display: none }
+[data-theme=light] button span + span { display: inline }
+main { padding: clamp(36px, 5vw, 64px) 0 }
+main:has(.hero) { padding-top: clamp(28px, 3vw, 44px) }
+.hero {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: min(7.4vw, 78px);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+.hero p { max-width: 34ch; font-size: 18px; margin: 0 1em 22px 0 }
+.latest { font-weight: 700; text-underline-offset: 6px }
+figure { margin: 0 }
+figure img { display: block; height: auto; width: 100% }
+figcaption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-inline: 5% 3%;
+  font: 400 12.5px/1.6 var(--mono);
+}
+figcaption::before { content: ""; flex: 1; height: 1px; background: var(--n6) }
+time { font: 400 13px/1.6 var(--mono); white-space: nowrap }
+h1, h2, h3, strong, em { color: var(--n11) }
+h1, h2, h3 { font: 700 28px/1.25 var(--mincho); margin: 0; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(32px, 4vw, 42px); margin-bottom: 24px }
+h3 { font-size: 21px }
+
+.heading, .post-meta, article footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.heading { padding-bottom: 14px }
+.archive, article { overflow-wrap: anywhere }
+.entries { list-style: none; margin: 0; padding: 0 }
+.entries li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.entries a { justify-self: start; font: 500 18px/1.45 'Zen Kaku Gothic New', sans-serif }
+.archive li { padding: 22px 0 }
+.archive .entries a { font: 700 23px/1.35 var(--mincho); letter-spacing: -.015em }
+.entries p { grid-column: 1 / -1; margin: 0 }
+.post-meta { margin-bottom: 20px }
+article p, article li { font-size: 18px; line-height: 1.7 }
+article p { max-width: var(--measure); margin: 0 0 1em; text-wrap: pretty }
+article :is(h2, h3) { margin: 1.4em 0 .6em }
+article footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line) }
+.next { margin-left: auto; text-align: right }
+em { font-style: normal; font-weight: 700 }
+code { font: .85em/1.5 var(--mono); color: var(--syn-member); background: color-mix(in srgb, currentColor 9%, transparent); padding: 2px 4px; border-radius: 3px }
+blockquote { border-left: 2px solid var(--n6); color: var(--n10); padding-left: 16px }
+img { max-width: 100% }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 12px }
+  .hero h1 { font-size: clamp(44px, 13vw, 68px); margin-bottom: 14px }
+  .hero p { font-size: 17px; margin-bottom: 14px }
+  figure { width: min(100%, 440px); justify-self: center }
+}
+@media (max-width: 600px) {
+  nav {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0 8px;
+    font-size: 14px;
+  }
+  nav a { height: 44px; justify-self: center }
+  nav a:nth-child(2) { justify-self: start }
+  nav a:nth-child(4) { justify-self: end }
+  nav .brand { grid-column: 1 / 3; justify-self: start; height: 52px }
+  nav button { grid-area: 1 / 3; justify-self: end }
+  nav .brand[aria-current]::after { bottom: 4px }
+  .entries li { padding: 16px 0; gap: 6px 12px }
+  .entries a { font-size: 16px }
+  .archive li { grid-template-columns: 1fr }
+  .archive time { grid-row: 1 }
+  .archive .entries a { font-size: 21px }
+  article p, article li { font-size: 17px }
+  h1 { margin-bottom: 18px }
+  h2 { font-size: 25px }
+  .post-meta { margin-bottom: 16px }
+  time { font-size: 12.5px }
+}
+@media (max-width: 370px) {
+  .entries li { grid-template-columns: 1fr }
+  .entries time { grid-row: 1 }
+}

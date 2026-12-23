@@ -1,0 +1,10 @@
+<ol class="entries">
+  {% for entry in entries %}
+  {% if log and loop.index > 3 %}{% break %}{% endif %}
+  <li>
+    <a href="{{ entry.permalink | safe }}">{{ entry.title }}</a>
+    <time datetime="{{ entry.date }}">{{ entry.date | date(format="%d %b %Y") }}</time>
+    {% if not log and entry.description %}<p>{{ entry.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

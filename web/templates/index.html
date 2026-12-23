@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page %}{{ page.title }} · {% elif section.title %}{{ section.title }} · {% endif %}{{ config.title }}</title>
+  <meta name="description" content="{{ config.description }}">
+  <script>
+    try {
+      if (localStorage.getItem('ussr-volt.theme') === 'light')
+        document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Shippori+Mincho+B1:wght@500;700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ get_url(path='site.css') | safe }}">
+</head>
+<body class="okibi-ground">
+<header>
+  <nav aria-label="Main">
+    <a class="brand"{% if section and section.relative_path == "_index.md" %} aria-current="page"{% endif %} href="{{ get_url(path='/') | safe }}">USSR Volt</a>
+    <a{% if section and section.relative_path == "log/_index.md" %} aria-current="page"{% elif page and page.date %} aria-current="location"{% endif %} href="{{ get_url(path='@/log/_index.md') | safe }}">Build log</a>
+    <a{% if page and page.relative_path == "docs.md" %} aria-current="page"{% endif %} href="{{ get_url(path='@/docs.md') | safe }}">Documentation</a>
+    <a href="{{ config.extra.repository | safe }}">GitHub ↗</a>
+    <button hidden type="button" aria-label="Switch to light theme">
+      <span aria-hidden="true">☀︎</span><span aria-hidden="true">☾</span>
+    </button>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector('button');
+  const root = document.documentElement;
+  function syncTheme() {
+    const label = root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+  syncTheme();
+  toggle.hidden = false;
+  toggle.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    syncTheme();
+    try { localStorage.setItem('ussr-volt.theme', root.dataset.theme); } catch {}
+  };
+</script>
+<main>
+{% block content %}
+  {% set log = get_section(path="log/_index.md") %}
+  <section class="hero" aria-labelledby="project">
+    <div class="intro">
+      <h1 id="project">USSR Volt</h1>
+      <p>A modular drawer for Gridfinity bins, sized for the H2D build plate.</p>
+      {% if log.pages %}
+      <a class="latest" href="{{ log.pages[0].permalink | safe }}">Read the latest entry →</a>
+      {% endif %}
+    </div>
+    <figure>
+      <img src="{{ get_url(path='drawer.png') | safe }}" width="1600" height="1200"
+           alt="CAD illustration of the drawer pulled out of its shell, with two spaces left open in each of the front two rows.">
+      <figcaption>Fig. 01 · XL-L drawer</figcaption>
+    </figure>
+  </section>
+  {% set entries = log.pages %}
+  <div class="heading"><h2>Build log</h2><a href="{{ log.permalink | safe }}">All entries →</a></div>
+  {% include "entries.html" %}
+{% endblock content %}
+</main>
+</body>
+</html>

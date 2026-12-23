@@ -1,0 +1,6 @@
+base_url = "https://kaievns.github.io/ussr-volt/"
+title = "USSR Volt"
+description = "A modular drawer system for Gridfinity bins."
+
+[extra]
+repository = "https://github.com/kaievns/ussr-volt"
