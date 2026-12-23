@@ -47,16 +47,21 @@
   {% set log = get_section(path="log/_index.md") %}
   <section class="hero" aria-labelledby="project">
     <div class="intro">
-      <h1 id="project">USSR Volt</h1>
+      <div class="series"><span lang="ru">СЕРИЯ</span><span>/</span> XL-L</div>
+      <h1 id="project">{{ config.title }}</h1>
       <p>A modular drawer for Gridfinity bins, sized for the H2D build plate.</p>
-      {% if log.pages %}
-      <a class="latest" href="{{ log.pages[0].permalink | safe }}">Read the latest entry →</a>
-      {% endif %}
+      <ul class="legend" aria-label="Figure key">
+        <li><span>01</span> Shell</li>
+        <li><span>02</span> Drawer</li>
+        <li><span>09</span> Cells wide</li>
+      </ul>
+      <a href="{{ log.permalink | safe }}">Read the build log →</a>
     </div>
     <figure>
-      <img src="{{ get_url(path='drawer.png') | safe }}" width="1600" height="1200"
-           alt="CAD illustration of the drawer pulled out of its shell, with two spaces left open in each of the front two rows.">
-      <figcaption>Fig. 01 · XL-L drawer</figcaption>
+      <img src="{{ get_url(path='drawer-exploded.png') | safe }}" width="1920" height="1440"
+           alt="Exploded view of the XL-L shell above a drawer partially filled with Gridfinity bins.">
+      <span class="marker shell" aria-hidden="true">01</span>
+      <span class="marker drawer" aria-hidden="true">02</span>
     </figure>
   </section>
   {% set entries = log.pages %}
